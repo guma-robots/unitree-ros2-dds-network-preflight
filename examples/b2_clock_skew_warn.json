@@ -1,0 +1,17 @@
+{
+  "host_label": "b2-patrol-gateway",
+  "robot_profile": "b2-industrial",
+  "rmw_implementation": "rmw_cyclonedds_cpp",
+  "ros_domain_id": 0,
+  "nic_name": "eth0",
+  "nic_up": true,
+  "mtu": 1500,
+  "multicast_ready": true,
+  "static_peers": [],
+  "blocked_udp_ports": [],
+  "clock_skew_ms": 18.4,
+  "packet_loss_pct": 0.2,
+  "rtt_jitter_ms": 1.9,
+  "robot_reachable": true,
+  "cyclonedds_xml": "<CycloneDDS><Domain><General><Interfaces><NetworkInterface name=\"eth0\" priority=\"default\" multicast=\"true\"/></Interfaces></General></Domain></CycloneDDS>"
+}

@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "unitree-dds-preflight"
+version = "1.0.0"
+description = "Zero-dependency ROS 2 CycloneDDS & FastDDS network preflight CLI for Unitree Go2 EDU, G1, R1, and B2 hardware brings-ups."
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+authors = [
+  {name = "GUMA Robots Engineering", email = "opensource@lllrobots.com"}
+]
+keywords = ["unitree", "ros2", "cyclonedds", "fastdds", "unitree-g1", "unitree-go2", "preflight", "robotics"]
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Intended Audience :: Science/Research",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Scientific/Engineering"
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/guma-robots/unitree-ros2-dds-network-preflight"
+Documentation = "https://guma-robots.github.io/unitree-ros2-dds-network-preflight/"
+Issues = "https://github.com/guma-robots/unitree-ros2-dds-network-preflight/issues"
+
+[project.scripts]
+unitree-dds-preflight = "unitree_dds_preflight.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

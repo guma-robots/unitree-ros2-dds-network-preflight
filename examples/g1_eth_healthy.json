@@ -1,0 +1,17 @@
+{
+  "host_label": "lab-rig-g1-eth",
+  "robot_profile": "g1-29dof",
+  "rmw_implementation": "rmw_cyclonedds_cpp",
+  "ros_domain_id": 0,
+  "nic_name": "enp4s0",
+  "nic_up": true,
+  "mtu": 1500,
+  "multicast_ready": true,
+  "static_peers": [],
+  "blocked_udp_ports": [],
+  "clock_skew_ms": 2.1,
+  "packet_loss_pct": 0.0,
+  "rtt_jitter_ms": 0.6,
+  "robot_reachable": true,
+  "cyclonedds_xml": "<CycloneDDS><Domain><General><Interfaces><NetworkInterface name=\"enp4s0\" priority=\"default\" multicast=\"true\"/></Interfaces></General></Domain></CycloneDDS>"
+}

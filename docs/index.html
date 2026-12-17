@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Unitree ROS 2 DDS Network Preflight (CycloneDDS / FastDDS)</title>
+  <meta name="description" content="Zero-dependency Python CLI checking NIC MTU, multicast routing, RTPS domain UDP ports, clock skew, and CycloneDDS XML bindings for Unitree Go2 EDU, G1, R1, and B2.">
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 900px; margin: 2rem auto; padding: 0 1.25rem; color: #111827; line-height: 1.6; }
+    .banner { background: #f3f4f6; border-left: 4px solid #0f766e; padding: 1rem 1.25rem; margin-bottom: 1.5rem; border-radius: 4px; }
+    table { width: 100%; border-collapse: collapse; margin: 1.25rem 0; }
+    th, td { border: 1px solid #d1d5db; padding: 0.6rem 0.75rem; text-align: left; font-size: 0.94rem; }
+    th { background: #f9fafb; }
+    code { background: #f3f4f6; padding: 0.15rem 0.35rem; border-radius: 4px; }
+    pre { background: #111827; color: #f9fafb; padding: 1rem; border-radius: 6px; overflow-x: auto; }
+    a { color: #0f766e; }
+  </style>
+</head>
+<body>
+  <div class="banner">
+    <strong>GUMA Robots &amp; JiFuBao Engineering Desk</strong><br>
+    Pre-Owned 48-Pt Inspected Unitree Robots: <a href="https://robotandpet.com/en/guides/48-point-video-inspection.html?utm_source=github_pages&utm_medium=banner&utm_campaign=unitree_dds_preflight">JiFuBao Guide</a> · <code>400-110-1606</code> · WhatsApp <code>+86 199 0379 9558</code> · <code>hello@info.robotandpet.com</code><br>
+    New Robot Export &amp; Browser Demos: <a href="https://www.lllrobots.com/studio-demo/?utm_source=github_pages&utm_medium=banner&utm_campaign=unitree_dds_preflight">Robots Studio</a> · <a href="https://www.lllrobots.com/daq-demo/?utm_source=github_pages&utm_medium=banner&utm_campaign=unitree_dds_preflight">DAQ Center</a> · <code>400-160-6010</code> · <code>hi@lllrobots.com</code>
+  </div>
+
+  <h1>unitree-ros2-dds-network-preflight</h1>
+  <p>Zero-dependency MIT-licensed Python 3.10+ CLI validating host NIC MTU, multicast routing, RTPS domain UDP ports, NTP/PTP clock drift, and CycloneDDS XML bindings before bringing up Unitree <code>Go2 EDU</code>, <code>G1</code>, <code>R1</code>, or <code>B2</code> hardware.</p>
+
+  <h2>Quick Commands</h2>
+  <pre>PYTHONPATH=src python3 -m unitree_dds_preflight.cli demo --profile g1-29dof
+PYTHONPATH=src python3 -m unitree_dds_preflight.cli check --manifest examples/go2_mtu_multicast_reject.json --profile go2-edu
+PYTHONPATH=src python3 -m unitree_dds_preflight.cli check --live --profile go2-edu</pre>
+
+  <h2>Supported Robot Profiles</h2>
+  <table>
+    <thead>
+      <tr><th>Profile</th><th>RMW</th><th>Min / Hard MTU</th><th>Warn / Reject Skew</th><th>Loss / Jitter Ceiling</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><code>go2-edu</code></td><td><code>rmw_cyclonedds_cpp</code></td><td>1500 / 1280</td><td>15 ms / 50 ms</td><td>1.0% / 6.0 ms</td></tr>
+      <tr><td><code>g1-29dof</code></td><td><code>rmw_cyclonedds_cpp</code></td><td>1500 / 1280</td><td>10 ms / 35 ms</td><td>0.5% / 4.0 ms</td></tr>
+      <tr><td><code>g1-23dof</code></td><td><code>rmw_cyclonedds_cpp</code></td><td>1500 / 1280</td><td>10 ms / 35 ms</td><td>0.5% / 4.0 ms</td></tr>
+      <tr><td><code>r1-a7</code></td><td><code>rmw_cyclonedds_cpp</code></td><td>1500 / 1280</td><td>15 ms / 45 ms</td><td>1.0% / 6.0 ms</td></tr>
+      <tr><td><code>b2-industrial</code></td><td><code>rmw_cyclonedds_cpp</code></td><td>1500 / 1280</td><td>10 ms / 30 ms</td><td>0.5% / 4.0 ms</td></tr>
+    </tbody>
+  </table>
+
+  <p>Source code &amp; v1.0.0 release: <a href="https://github.com/guma-robots/unitree-ros2-dds-network-preflight">guma-robots/unitree-ros2-dds-network-preflight</a> · <a href="PREFLIGHT_GATES_ZH_EN.md">Bilingual Gate Matrix</a></p>
+</body>
+</html>
